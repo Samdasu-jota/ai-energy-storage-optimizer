@@ -1,0 +1,37 @@
+# Forecasting model hyperparameters
+
+price_model:
+  type: xgboost
+  n_estimators: 300
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 3
+  forecast_horizons: [1, 4, 8, 12, 24, 48]   # Steps ahead to predict
+  lag_steps: [1, 2, 3, 4, 8, 12, 24, 48, 96] # Lag features (in timesteps)
+  rolling_windows: [4, 12, 24, 96]             # Rolling stat windows (timesteps)
+
+demand_model:
+  type: xgboost
+  n_estimators: 200
+  max_depth: 5
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  forecast_horizons: [1, 4, 8, 12, 24, 48]
+  lag_steps: [1, 2, 4, 8, 24, 48, 96]
+  rolling_windows: [4, 24, 96]
+
+solar_model:
+  type: prophet
+  changepoint_prior_scale: 0.05
+  seasonality_prior_scale: 10.0
+  daily_seasonality: true
+  weekly_seasonality: true
+  yearly_seasonality: false   # Not enough data typically
+
+training:
+  walk_forward_n_splits: 5   # Walk-forward CV splits
+  test_size_days: 7          # Days per test fold
+  min_train_days: 60         # Minimum training history

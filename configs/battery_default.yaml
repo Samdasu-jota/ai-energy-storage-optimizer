@@ -1,0 +1,23 @@
+# Default single-battery parameters
+battery:
+  capacity_kwh: 100.0        # Total usable capacity
+  max_charge_kw: 50.0        # Maximum charging power
+  max_discharge_kw: 50.0     # Maximum discharging power
+  eta_charge: 0.95           # Charging efficiency (one-way)
+  eta_discharge: 0.95        # Discharging efficiency (one-way)
+  soc_min_pct: 0.10          # Minimum SoC as fraction of capacity
+  soc_max_pct: 0.90          # Maximum SoC as fraction of capacity
+  soc_initial_pct: 0.50      # Starting SoC as fraction of capacity
+  dt_hours: 0.25             # Timestep size in hours (15 minutes)
+
+# Fleet configuration
+fleet:
+  n_batteries: 10
+  randomize_params: true     # Add ±10% variation to capacity/power per battery
+  capacity_range_kwh: [80.0, 150.0]
+  max_power_range_kw: [30.0, 75.0]
+
+# MPC parameters
+mpc:
+  horizon_steps: 96          # Look-ahead horizon (96 × 15min = 24h)
+  reforecast_every: 1        # Re-run forecasting every N steps (1 = every step)
